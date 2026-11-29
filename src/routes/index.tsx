@@ -1,14 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LeadForm } from "@/components/LeadForm";
-import { BrochureGate } from "@/components/BrochureGate";
+import { BnwFooter, BnwHeader, ProjectCards } from "@/components/BnwSite";
 import { MEDIA } from "@/lib/media";
-
-const BROCHURES: Record<string, string> = {
-  "Orvessa Residences": MEDIA.brochures.orvessa,
-  "Taj Wellington Mews": MEDIA.brochures.taj,
-  "Tonino Lamborghini Residences": MEDIA.brochures.lamborghini,
-  "Radisson Blu Dubai Central": MEDIA.brochures.radisson,
-};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,14 +17,6 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content:
           "Compare BNW opportunities across Dubai, RAK Central, and Al Marjan Island with branded hospitality partnerships and freehold ownership.",
-      },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),
@@ -231,39 +216,6 @@ const styles = `
 }
 `;
 
-const projects = [
-  {
-    tag: "Al Furjan, Dubai",
-    name: "Orvessa Residences",
-    desc: "A Dubai-based Michel Adam branded residence designed for investors who want an accessible entry into BNW's portfolio, with 1, 2 and 3-bedroom layouts, rooftop pool, wellness, co-working and family amenities.",
-    meta: ["From AED 1.27M", "92 apartments", "Q3 2028"],
-  },
-  {
-    tag: "Al Marjan Island",
-    name: "Taj Wellington Mews",
-    brand: "Taj",
-    tagline: "Heritage · Wellness",
-    desc: "Taj-branded twin-tower hotel apartments on Al Marjan Island, built around ocean views, refined hospitality, spa, dining, and a premium short-stay rental narrative near the Wynn growth corridor.",
-    meta: ["From AED 1.5M", "336 units", "Q1 2028"],
-  },
-  {
-    tag: "RAK Central",
-    name: "Radisson Blu Dubai Central",
-    brand: "Radisson Blu",
-    tagline: "Urban · Resort",
-    desc: "Hospitality-led branded residences and hotel living in RAK Central, positioned for the emirate's business, leisure, and live-work-play demand as Ras Al Khaimah scales up.",
-    meta: ["From AED 1.12M", "222 apartments", "Q4 2029"],
-  },
-  {
-    tag: "Al Marjan Island",
-    name: "Tonino Lamborghini Residences",
-    brand: "Tonino Lamborghini",
-    tagline: "Italian Craftsmanship",
-    desc: "Italian-inspired waterfront residences, penthouses, villas, and mansions on Al Marjan Island, made for buyers seeking a more expressive luxury address with resort-style wellness amenities.",
-    meta: ["From AED 1.69M", "378 units", "Q4 2028"],
-  },
-];
-
 const reasons = [
   { n: "01", h: "Hospitality-Led Demand", p: "Branded residences carry stronger rental appeal when backed by design, amenities, service standards and destination value." },
   { n: "02", h: "RAK Growth Catalyst", p: "Al Marjan Island and RAK Central continue to benefit from tourism growth, infrastructure and waterfront development." },
@@ -276,18 +228,7 @@ function Index() {
     <div className="bnw">
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="page">
-        <nav className="nav">
-          <a href="#opportunity" aria-label="BNW Developments home">
-            <img src={MEDIA.brand.logo} alt="BNW Developments" className="brand-logo" />
-          </a>
-          <ul className="nav-links">
-            <li><a href="#opportunity">Opportunity</a></li>
-            <li><a href="#why">Why BNW</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-          <a href="#contact" className="nav-action">Get Details</a>
-        </nav>
+        <BnwHeader />
 
         <section className="hero" id="opportunity">
           <div className="hero-copy">
@@ -378,35 +319,7 @@ function Index() {
             </div>
             <p className="section-intro">Review Orvessa, Taj Wellington Mews, Radisson Blu, and Tonino Lamborghini Residences, then request the latest availability, payment options, and rental-yield assumptions.</p>
           </div>
-          <div className="projects">
-            {projects.map((p, i) => (
-              <article key={p.name} className="project">
-                <div className="project-media" />
-                <div className="project-content">
-                  <div className="project-index">{String(i + 1).padStart(2, "0")}</div>
-                  <span className="tag">{p.tag}</span>
-                  <h4>{p.name}</h4>
-                  {p.brand && (
-                    <p style={{ color: "#d9b45c", fontSize: 11, fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase", margin: "-6px 0 10px" }}>
-                      {p.brand} · {p.tagline}
-                    </p>
-                  )}
-                  <p>{p.desc}</p>
-                  <div className="project-meta">
-                    {p.meta.map((m) => <span key={m}>{m}</span>)}
-                  </div>
-                  <div className="project-actions">
-                    {BROCHURES[p.name] ? (
-                      <BrochureGate pdfUrl={BROCHURES[p.name]} projectName={p.name} className="bnw-link" />
-                    ) : (
-                      <a href="#contact">Request Details</a>
-                    )}
-                    <a href="#contact" className="reserve">Reserve Unit</a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectCards />
         </section>
 
         <section className="final-cta">
@@ -418,10 +331,7 @@ function Index() {
           <a href="#contact" className="btn primary">Request Details</a>
         </section>
 
-        <footer className="footer">
-          <img src={MEDIA.brand.logo} alt="BNW Developments" className="brand-logo" />
-          <p>BNW Developments investor information. Possible returns are projections and not guaranteed; final details are subject to availability, fees, and market conditions.</p>
-        </footer>
+        <BnwFooter />
       </div>
     </div>
   );

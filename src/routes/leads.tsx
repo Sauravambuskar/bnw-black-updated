@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getAdminAccess } from "@/lib/admin-auth";
 
 export const Route = createFileRoute("/leads")({
   head: () => ({
@@ -119,8 +120,15 @@ function LeadsPage() {
   useEffect(() => {
     let active = true;
     (async () => {
-      const { data: sess } = await supabase.auth.getSession();
-      if (!sess.session) {
+      const access = await getAdminAccess();
+      if (!active) return;
+      if (access.error) {
+        setError(access.error);
+        setLoading(false);
+        return;
+      }
+      if (!access.user || !access.isAdmin) {
+        if (access.user) await supabase.auth.signOut();
         navigate({ to: "/auth" });
         return;
       }
